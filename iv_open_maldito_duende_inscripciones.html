@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción IV Open Maldito Duende</title>
+  <meta property="og:title" content="Inscripción IV Open Maldito Duende" />
+  <meta property="og:description" content="Zambra Sport Bar - Palencia" />
+  <meta property="og:type" content="website" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- jsPDF & AutoTable for PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <!-- SheetJS (XLSX) for Excel Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            void: '#07070B',
+            obsidian: '#0F0F17',
+            surface: '#161622',
+            neon: {
+              DEFAULT: '#A855F7',
+              light: '#C084FC',
+              fluor: '#D946EF',
+              dark: '#7E22CE',
+              deep: '#4C1D95'
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 20px rgba(168, 85, 247, 0.45), 0 0 40px rgba(168, 85, 247, 0.15)',
+            'neon-strong': '0 0 28px rgba(192, 132, 252, 0.7), 0 0 60px rgba(168, 85, 247, 0.35)',
+            'neon-sm': '0 0 12px rgba(168, 85, 247, 0.4)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07070B;
+      color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(217, 70, 239, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(126, 34, 206, 0.14) 0%, transparent 50%);
+      min-height: 100vh;
+    }
+
+    .neon-border {
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .neon-border-bright {
+      border: 1.5px solid #C084FC;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35), inset 0 0 12px rgba(168, 85, 247, 0.12);
+    }
+
+    .neon-text-glow {
+      text-shadow: 0 0 18px rgba(192, 132, 252, 0.65), 0 0 36px rgba(168, 85, 247, 0.4);
+    }
+
+    .input-neon {
+      background-color: #0B0B12;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .input-neon:focus {
+      outline: none;
+      border-color: #C084FC;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.28);
+      background-color: #11111B;
+    }
+
+    .checkbox-card:has(input:checked) {
+      border-color: #C084FC;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22) 0%, rgba(22, 22, 34, 0.95) 100%);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4C1D95;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A855F7;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 22px rgba(168, 85, 247, 0.45); }
+      50% { box-shadow: 0 0 36px rgba(217, 70, 239, 0.75); }
+    }
+    .animate-neon-pulse {
+      animation: pulse-glow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+
+  <!-- Toast / Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-void/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-3 w-3 rounded-full bg-neon-fluor shadow-neon-sm animate-pulse"></span>
+        <span class="font-display font-extrabold text-xs sm:text-sm tracking-wider uppercase text-white">
+          PALENCIA <span class="text-neon-light">•</span> ZAMBRA SPORT BAR
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="nav-btn-public" onclick="switchView('public')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-neon text-white shadow-neon-sm">
+          <i class="fa-solid fa-bullseye mr-1.5"></i>Inscripción
+        </button>
+        <button id="nav-btn-admin" onclick="handleAdminNavClick()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 hover:bg-white/10 text-gray-200 border border-white/15">
+          <i class="fa-solid fa-shield-halved mr-1.5 text-neon-light"></i>
+          <span id="admin-nav-label">Acceso Admin</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER: LARGE LOGO + IV OPEN MALDITO DUENDE + VENUE & ACTIONS -->
+  <header class="relative overflow-hidden border-b border-neon/30 bg-gradient-to-b from-obsidian via-void to-void pt-8 pb-10 sm:pt-12 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+
+        <!-- LARGE LOGO CONTAINER -->
+        <div class="relative group flex-shrink-0">
+          <div id="hero-logo-wrapper"
+            class="w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-3xl bg-obsidian neon-border-bright animate-neon-pulse flex items-center justify-center overflow-hidden p-3 relative">
+            <!-- Custom Uploaded Logo Image (hidden until set) -->
+            <img id="tournament-logo-img" src="" alt="Logo IV Open Maldito Duende"
+              class="hidden w-full h-full object-contain rounded-2xl" />
+
+            <!-- Default Custom Neon Dartboard / Goblin Emblem SVG -->
+            <div id="tournament-logo-placeholder" class="flex flex-col items-center justify-center text-center p-2">
+              <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_0_15px_rgba(192,132,252,0.75)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" stroke="#C084FC" stroke-width="4" fill="#0B0B14"/>
+                <circle cx="100" cy="100" r="72" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="10 6"/>
+                <circle cx="100" cy="100" r="52" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+                <circle cx="100" cy="100" r="30" stroke="#D946EF" stroke-width="3"/>
+                <circle cx="100" cy="100" r="12" fill="#D946EF"/>
+                <circle cx="100" cy="100" r="5" fill="#FFFFFF"/>
+                <!-- Crosshairs -->
+                <line x1="100" y1="6" x2="100" y2="194" stroke="#A855F7" stroke-width="1.5" opacity="0.6"/>
+                <line x1="6" y1="100" x2="194" y2="100" stroke="#A855F7" stroke-width="1.5" opacity="0.6"/>
+                <!-- Dart Icon -->
+                <path d="M148 52L104 96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <path d="M148 52L168 32L174 44L156 60L148 52Z" fill="#C084FC"/>
+                <path d="M148 52L134 38L146 32L156 44L148 52Z" fill="#D946EF"/>
+              </svg>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-neon-light mt-1">Emblema Oficial</span>
+            </div>
+
+            <!-- Subtle Upload Trigger Button on Logo Corner -->
+            <label for="header-logo-upload" title="Subir imagen del logo del torneo"
+              class="cursor-pointer absolute bottom-2.5 right-2.5 bg-void/90 hover:bg-neon text-white border border-neon-light/60 rounded-xl px-2.5 py-1.5 text-xs font-semibold shadow-lg transition-all flex items-center gap-1.5 backdrop-blur-sm">
+              <i class="fa-solid fa-camera text-neon-light group-hover:text-white"></i>
+              <span>Subir Logo</span>
+            </label>
+            <input id="header-logo-upload" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+          </div>
+        </div>
+
+        <!-- TITLE, VENUE & QUICK ACTION BUTTONS -->
+        <div class="flex-1 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon/15 border border-neon/40 text-neon-light text-xs sm:text-sm font-bold uppercase tracking-widest mb-4">
+            <i class="fa-solid fa-trophy text-neon-fluor"></i>
+            Campeonato Oficial de Dardos
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-white uppercase leading-none neon-text-glow">
+            IV OPEN <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-neon-light to-neon-fluor">MALDITO DUENDE</span>
+          </h1>
+
+          <!-- VENUE HIGHLIGHT -->
+          <div class="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-base sm:text-lg">
+            <div class="flex items-center gap-2.5 bg-surface/90 border border-white/15 px-4 py-2.5 rounded-2xl">
+              <i class="fa-solid fa-location-dot text-neon-fluor text-xl"></i>
+              <div class="text-left">
+                <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Sede del Campeonato</p>
+                <p class="font-display font-extrabold text-white text-base sm:text-lg">Zambra Sport Bar <span class="text-neon-light">— Palencia</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS: GOOGLE MAPS VENUE, ACCOMMODATIONS & SHARE LINK -->
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <!-- 1. Google Maps Venue -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Zambra+Sport+Bar+Palencia" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-neon hover:bg-neon-dark text-white font-bold text-sm shadow-neon transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-route text-base"></i>
+              <span>Cómo llegar (Google Maps)</span>
+            </a>
+
+            <!-- 2. Accommodations & Phones Modal -->
+            <button type="button" onclick="openHotelsModal()"
+              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white text-void hover:bg-gray-100 font-extrabold text-sm shadow-lg transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-bed text-neon-dark text-base"></i>
+              <span>Hoteles, Hostales y Teléfonos</span>
+            </button>
+
+            <!-- 3. Share Registration Link -->
+            <button type="button" onclick="openShareModal()"
+              class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-surface hover:bg-white/10 text-white border border-neon/50 font-bold text-sm transition-all transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-share-nodes text-neon-light text-base"></i>
+              <span>Compartir Inscripción</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: PUBLIC PLAYER REGISTRATION FORM                               -->
+    <!-- ===================================================================== -->
+    <section id="view-public" class="space-y-8">
+      <div class="max-w-4xl mx-auto">
+        <!-- Form Header Card -->
+        <div class="bg-obsidian rounded-3xl p-6 sm:p-8 neon-border shadow-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <h2 class="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight">
+                Hoja de <span class="text-neon-light">Inscripción</span>
+              </h2>
+              <p class="text-gray-400 text-sm mt-1">
+                Rellena tus datos, tus medias por máquina y selecciona las modalidades en las que deseas participar.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-gray-300 self-start">
+              <i class="fa-solid fa-lock text-neon-light"></i> Datos protegidos
+            </span>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="mt-6 space-y-8">
+
+            <!-- STEP 1: PERSONAL DETAILS -->
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2.5 mb-4">
+                <span class="w-7 h-7 rounded-lg bg-neon text-white text-sm flex items-center justify-center font-black shadow-neon-sm">1</span>
+                Datos del Jugador
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div>
+                  <label for="reg-nombre" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Nombre <span class="text-neon-fluor">*</span>
+                  </label>
+                  <input type="text" id="reg-nombre" required placeholder="Ej. Carlos"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+
+                <div>
+                  <label for="reg-apellidos" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Apellidos <span class="text-neon-fluor">*</span>
+                  </label>
+                  <input type="text" id="reg-apellidos" required placeholder="Ej. García Martínez"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+
+                <div>
+                  <label for="reg-alias" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Mote o Alias <span class="text-neon-light text-[11px] normal-case">(Apodo dardero)</span>
+                  </label>
+                  <input type="text" id="reg-alias" placeholder="Ej. El Francotirador"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+
+                <div>
+                  <label for="reg-telefono" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Teléfono / WhatsApp <span class="text-neon-fluor">*</span>
+                  </label>
+                  <input type="tel" id="reg-telefono" required placeholder="Ej. 600 123 456"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+
+                <div>
+                  <label for="reg-poblacion" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Población / Localidad <span class="text-neon-fluor">*</span>
+                  </label>
+                  <input type="text" id="reg-poblacion" required placeholder="Ej. Palencia"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+
+                <div>
+                  <label for="reg-provincia" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                    Provincia <span class="text-neon-fluor">*</span>
+                  </label>
+                  <input type="text" id="reg-provincia" required placeholder="Ej. Palencia"
+                    class="w-full px-4 py-3 rounded-xl input-neon text-sm font-medium" />
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: FIXED MACHINES AVERAGES (MPR & PPD) -->
+            <div class="pt-6 border-t border-white/10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-neon text-white text-sm flex items-center justify-center font-black shadow-neon-sm">2</span>
+                  Tus Medias por Máquina (MPR y PPD)
+                </h3>
+                <span class="text-xs text-neon-light font-semibold bg-neon/10 border border-neon/30 px-3 py-1 rounded-lg">
+                  Rellena las máquinas en las que juegues liga
+                </span>
+              </div>
+
+              <div class="overflow-hidden rounded-2xl border border-white/15 bg-surface/60">
+                <!-- Table Header -->
+                <div class="grid grid-cols-12 gap-2 sm:gap-4 bg-white/5 px-4 py-3 border-b border-white/10 text-xs font-extrabold uppercase tracking-wider text-gray-300">
+                  <div class="col-span-5 sm:col-span-6 flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-neon-light"></i> Máquina / Diana
+                  </div>
+                  <div class="col-span-3 sm:col-span-3 text-center text-neon-light">Media MPR</div>
+                  <div class="col-span-4 sm:col-span-3 text-center text-white">Media PPD</div>
+                </div>
+
+                <!-- Fixed Rows for Each Machine -->
+                <div class="divide-y divide-white/10">
+                  <!-- Phoenix -->
+                  <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-4 py-3 hover:bg-white/[0.02] transition-colors">
+                    <div class="col-span-5 sm:col-span-6 font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-neon-fluor"></span> Phoenix
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="mpr-phoenix" placeholder="Ej. 3,15"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold text-neon-light" />
+                    </div>
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="ppd-phoenix" placeholder="Ej. 24,50"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold" />
+                    </div>
+                  </div>
+
+                  <!-- Radikal -->
+                  <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-4 py-3 hover:bg-white/[0.02] transition-colors">
+                    <div class="col-span-5 sm:col-span-6 font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-neon"></span> Radikal
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="mpr-radikal" placeholder="Ej. 3,10"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold text-neon-light" />
+                    </div>
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="ppd-radikal" placeholder="Ej. 23,80"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold" />
+                    </div>
+                  </div>
+
+                  <!-- Connection -->
+                  <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-4 py-3 hover:bg-white/[0.02] transition-colors">
+                    <div class="col-span-5 sm:col-span-6 font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-neon-light"></span> Connection
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="mpr-connection" placeholder="Ej. 2,95"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold text-neon-light" />
+                    </div>
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="ppd-connection" placeholder="Ej. 22,40"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold" />
+                    </div>
+                  </div>
+
+                  <!-- Bullshooter -->
+                  <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-4 py-3 hover:bg-white/[0.02] transition-colors">
+                    <div class="col-span-5 sm:col-span-6 font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-white"></span> Bullshooter
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="mpr-bullshooter" placeholder="Ej. 3,05"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold text-neon-light" />
+                    </div>
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="ppd-bullshooter" placeholder="Ej. 23,10"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold" />
+                    </div>
+                  </div>
+
+                  <!-- Otras / Diana Tradicional -->
+                  <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-4 py-3 hover:bg-white/[0.02] transition-colors">
+                    <div class="col-span-5 sm:col-span-6 font-display font-bold text-sm sm:text-base text-gray-200 flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-gray-400"></span> Otras / Diana
+                    </div>
+                    <div class="col-span-3 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="mpr-otras" placeholder="MPR"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold text-neon-light" />
+                    </div>
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" inputmode="decimal" id="ppd-otras" placeholder="PPD"
+                        class="w-full px-3 py-2 rounded-xl input-neon text-center text-sm font-bold" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: MODALITIES SELECTION -->
+            <div class="pt-6 border-t border-white/10">
+              <div class="mb-4">
+                <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-neon text-white text-sm flex items-center justify-center font-black shadow-neon-sm">3</span>
+                  Modalidades de Participación <span class="text-neon-fluor">*</span>
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Selecciona una o varias modalidades según tu media y preferencias.</p>
+              </div>
+
+              <!-- Individual Categories -->
+              <div class="mb-5">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-neon-light mb-2.5">Categorías Individuales</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" name="modalidad" value="Individual Nivel 1 (+ 3,25 MPR)"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Individual Nivel 1</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-xs font-bold">+ 3,25 MPR</span>
+                    </div>
+                  </label>
+
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" name="modalidad" value="Individual Nivel 2 (- 3,25 MPR / + 2,65 MPR)"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Individual Nivel 2</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-xs font-bold">- 3,25 MPR / + 2,65 MPR</span>
+                    </div>
+                  </label>
+
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" name="modalidad" value="Individual Nivel 3 (- 2,65 MPR)"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Individual Nivel 3</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-xs font-bold">- 2,65 MPR</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pairs & Teams Categories -->
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-neon-light mb-2.5">Parejas y Equipos</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" id="mod-parejas-1" name="modalidad" value="Parejas Hechas Nivel 1 (Sin Límite)"
+                      onchange="toggleTeamFields()"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Parejas Hechas — Nivel 1</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-white/10 text-white text-xs font-bold">Sin Límite de Media</span>
+                    </div>
+                  </label>
+
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" id="mod-parejas-2" name="modalidad" value="Parejas Hechas Nivel 2 (Hasta 5 MPR)"
+                      onchange="toggleTeamFields()"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Parejas Hechas — Nivel 2</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-white/10 text-white text-xs font-bold">Hasta 5 MPR</span>
+                    </div>
+                  </label>
+
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" id="mod-tripletas" name="modalidad" value="Tripletas"
+                      onchange="toggleTeamFields()"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Tripletas</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-xs font-bold">Equipo de 3 Jugadores</span>
+                    </div>
+                  </label>
+
+                  <label class="checkbox-card cursor-pointer rounded-2xl border border-white/15 bg-surface/80 p-4 transition-all flex items-start gap-3">
+                    <input type="checkbox" name="modalidad" value="Parejas Ciegas"
+                      class="mt-1 h-5 w-5 rounded accent-purple-500 cursor-pointer" />
+                    <div>
+                      <span class="block font-display font-extrabold text-sm text-white">Parejas Ciegas</span>
+                      <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-xs font-bold">Sorteo en el Torneo</span>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Dynamic Partner / Team Name Fields -->
+                <div id="team-extra-fields" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-neon/10 border border-neon/40">
+                  <div id="field-pareja-wrap" class="hidden">
+                    <label for="reg-companero-pareja" class="block text-xs font-bold uppercase tracking-wider text-neon-light mb-1.5">
+                      Nombre / Alias de tu Pareja (Opcional)
+                    </label>
+                    <input type="text" id="reg-companero-pareja" placeholder="Ej. Juan Pérez 'El Rayo'"
+                      class="w-full px-4 py-2.5 rounded-xl input-neon text-sm" />
+                  </div>
+                  <div id="field-tripleta-wrap" class="hidden">
+                    <label for="reg-companeros-tripleta" class="block text-xs font-bold uppercase tracking-wider text-neon-light mb-1.5">
+                      Nombre Equipo / Compañeros Tripleta (Opcional)
+                    </label>
+                    <input type="text" id="reg-companeros-tripleta" placeholder="Ej. Los Duendes / Jugador 2 y 3"
+                      class="w-full px-4 py-2.5 rounded-xl input-neon text-sm" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Observations -->
+            <div>
+              <label for="reg-notas" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                Observaciones o Comentarios (Opcional)
+              </label>
+              <input type="text" id="reg-notas" placeholder="Cualquier nota adicional para la organización..."
+                class="w-full px-4 py-3 rounded-xl input-neon text-sm" />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button type="submit" id="submit-reg-btn"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-neon-dark via-neon to-neon-fluor hover:brightness-110 text-white font-display font-black text-base sm:text-lg uppercase tracking-wider shadow-neon-strong transition-all transform active:scale-[0.99] flex items-center justify-center gap-3">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Enviar Inscripción al IV Open Maldito Duende</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Registration Confirmation Card (Shown after submit) -->
+          <div id="registration-success-box" class="hidden mt-6 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-neon/20 via-obsidian to-surface border-2 border-neon-light text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-neon/30 border border-neon-light text-neon-light mx-auto flex items-center justify-center text-3xl shadow-neon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-display font-black text-2xl sm:text-3xl text-white uppercase">¡Inscripción Registrada!</h3>
+            <p class="text-gray-300 max-w-lg mx-auto text-sm sm:text-base">
+              Hemos recibido tus datos para el <strong class="text-white">IV OPEN MALDITO DUENDE</strong> en <strong class="text-neon-light">Zambra Sport Bar (Palencia)</strong>. La organización revisará y validará tu inscripción.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="resetRegistrationForm()"
+                class="px-5 py-3 rounded-xl bg-white text-void font-extrabold text-sm hover:bg-gray-100 transition-all">
+                <i class="fa-solid fa-user-plus mr-1.5"></i>Inscribir a otro jugador
+              </button>
+              <button type="button" onclick="openShareModal()"
+                class="px-5 py-3 rounded-xl bg-neon text-white font-bold text-sm shadow-neon-sm hover:bg-neon-dark transition-all">
+                <i class="fa-brands fa-whatsapp mr-1.5"></i>Compartir enlace con amigos
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: PRIVATE ADMINISTRATOR DASHBOARD                               -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden space-y-6">
+
+      <!-- Admin Top Banner & Actions -->
+      <div class="bg-obsidian rounded-3xl p-6 neon-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-neon-light mb-1">
+            <i class="fa-solid fa-shield-halved"></i> Panel Privado de Organización
+          </div>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white uppercase">
+            Gestión de <span class="text-neon-light">Inscritos</span>
+          </h2>
+          <p class="text-gray-400 text-xs sm:text-sm mt-0.5">
+            Aprueba o rechaza inscripciones en tiempo real y exporta los listados oficiales.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Upload Logo Button in Admin -->
+          <label for="admin-logo-upload"
+            class="cursor-pointer px-4 py-2.5 rounded-xl bg-surface hover:bg-white/10 text-white border border-neon/40 text-xs font-bold flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-image text-neon-light"></i> Cambiar Logo Torneo
+          </label>
+          <input id="admin-logo-upload" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+
+          <!-- Change Admin PIN Button -->
+          <button type="button" onclick="openPinSettingsModal()"
+            class="px-4 py-2.5 rounded-xl bg-surface hover:bg-white/10 text-gray-200 border border-white/15 text-xs font-bold flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-key text-neon-light"></i> Cambiar Clave Admin
+          </button>
+
+          <!-- Logout Admin -->
+          <button type="button" onclick="logoutAdmin()"
+            class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-bold flex items-center gap-2 transition-all">
+            <i class="fa-solid fa-right-from-bracket"></i> Salir Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Public URL Configuration Card (Persistent in Firebase) -->
+      <div class="bg-obsidian rounded-3xl p-5 sm:p-6 neon-border space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-white uppercase flex items-center gap-2">
+              <i class="fa-solid fa-link text-neon-light"></i> URL Pública de Inscripción
+            </h3>
+            <p class="text-xs text-gray-400 mt-0.5">
+              Pega aquí el enlace definitivo tras publicar la web para que al compartir por WhatsApp, Instagram o Facebook abra sin error 404.
+            </p>
+          </div>
+          <span id="admin-url-status-badge" class="self-start sm:self-center px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-gray-300">
+            Detectando enlace...
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input type="url" id="admin-public-url-input" placeholder="https://tu-enlace-publico.com"
+            class="flex-1 px-4 py-2.5 rounded-xl input-neon text-xs sm:text-sm font-mono text-white" />
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="savePublicShareUrl('admin-public-url-input')"
+              class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-neon hover:bg-neon-dark text-white font-bold text-xs shadow-neon-sm transition-all flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Enlace
+            </button>
+            <button type="button" onclick="copyCleanShareMessage()"
+              class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition-all flex items-center gap-1.5"
+              title="Copiar título y enlace limpio">
+              <i class="fa-regular fa-copy"></i> Copiar
+            </button>
+            <button type="button" onclick="shareViaWhatsApp()"
+              class="px-3.5 py-2.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#4ADE80] border border-[#25D366]/40 font-bold text-xs transition-all flex items-center gap-1.5"
+              title="Compartir en WhatsApp">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Statistics Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-obsidian rounded-2xl p-4 sm:p-5 border border-white/15">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Total Inscritos</p>
+          <p id="stat-total" class="font-display font-black text-3xl sm:text-4xl text-white mt-1">0</p>
+        </div>
+        <div class="bg-obsidian rounded-2xl p-4 sm:p-5 border border-amber-400/30">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Pendientes</p>
+          <p id="stat-pending" class="font-display font-black text-3xl sm:text-4xl text-amber-300 mt-1">0</p>
+        </div>
+        <div class="bg-obsidian rounded-2xl p-4 sm:p-5 border border-emerald-400/30">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Aprobados</p>
+          <p id="stat-approved" class="font-display font-black text-3xl sm:text-4xl text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="bg-obsidian rounded-2xl p-4 sm:p-5 border border-rose-500/30">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-300">Rechazados</p>
+          <p id="stat-rejected" class="font-display font-black text-3xl sm:text-4xl text-rose-400 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Modality Breakdown Pills -->
+      <div class="bg-obsidian rounded-2xl p-4 border border-white/10">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-2.5">Resumen por Modalidades (Inscritos activos)</p>
+        <div id="modality-stats-bar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Export Toolbar + Search & Filters -->
+      <div class="bg-obsidian rounded-3xl p-5 sm:p-6 neon-border space-y-4">
+        <!-- Export Buttons Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-neon-light flex items-center gap-2">
+            <i class="fa-solid fa-file-export"></i> Exportar Listado Actual (<span id="export-count-label">0</span> jugadores):
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportToCSV()"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1.5 border border-white/15 transition-all">
+              <i class="fa-solid fa-file-csv text-neon-light"></i> CSV
+            </button>
+            <button type="button" onclick="exportToExcel()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 text-xs font-bold flex items-center gap-1.5 border border-emerald-500/40 transition-all">
+              <i class="fa-solid fa-file-excel text-emerald-400"></i> Excel (.xlsx)
+            </button>
+            <button type="button" onclick="exportToPDF()"
+              class="px-3.5 py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 text-xs font-bold flex items-center gap-1.5 border border-rose-500/40 transition-all">
+              <i class="fa-solid fa-file-pdf text-rose-400"></i> PDF Oficial
+            </button>
+            <button type="button" onclick="exportToWhatsApp()"
+              class="px-3.5 py-2 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#4ADE80] text-xs font-bold flex items-center gap-1.5 border border-[#25D366]/40 transition-all">
+              <i class="fa-brands fa-whatsapp text-base"></i> Enviar por WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="admin-search" oninput="renderAdminList()"
+              placeholder="Buscar nombre, mote, teléfono, provincia..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl input-neon text-sm" />
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="admin-filter-status" onchange="renderAdminList()"
+              class="w-full px-3.5 py-2.5 rounded-xl input-neon text-sm font-semibold">
+              <option value="all">Estado: Todos</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="aprobado">Aprobados</option>
+              <option value="rechazado">Rechazados</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <select id="admin-filter-modality" onchange="renderAdminList()"
+              class="w-full px-3.5 py-2.5 rounded-xl input-neon text-sm font-semibold">
+              <option value="all">Modalidad: Todas</option>
+              <option value="Individual Nivel 1">Individual Nivel 1 (+ 3,25 MPR)</option>
+              <option value="Individual Nivel 2">Individual Nivel 2 (- 3,25 / + 2,65)</option>
+              <option value="Individual Nivel 3">Individual Nivel 3 (- 2,65 MPR)</option>
+              <option value="Parejas Hechas Nivel 1">Parejas Hechas Nivel 1 (Sin Límite)</option>
+              <option value="Parejas Hechas Nivel 2">Parejas Hechas Nivel 2 (Hasta 5 MPR)</option>
+              <option value="Tripletas">Tripletas</option>
+              <option value="Parejas Ciegas">Parejas Ciegas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrations List Container -->
+      <div id="admin-registrations-list" class="space-y-4">
+        <div class="text-center py-12 text-gray-400 bg-obsidian rounded-3xl border border-white/10">
+          <i class="fa-solid fa-spinner fa-spin text-2xl text-neon-light mb-2"></i>
+          <p class="text-sm">Cargando inscripciones desde la base de datos...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-obsidian/80 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-black text-white uppercase tracking-wider">IV OPEN MALDITO DUENDE</span>
+        <span>•</span>
+        <span class="text-neon-light font-semibold">Zambra Sport Bar, Palencia</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openHotelsModal()" class="hover:text-white transition-colors">Alojamientos Palencia</button>
+        <button type="button" onclick="openShareModal()" class="hover:text-white transition-colors">Compartir</button>
+        <button type="button" onclick="handleAdminNavClick()" class="hover:text-neon-light transition-colors">Administración</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: HOTELS, HOSTELS & APARTMENTS IN PALENCIA + GOOGLE MAPS         -->
+  <!-- ======================================================================= -->
+  <div id="modal-hotels" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-obsidian w-full max-w-4xl rounded-3xl neon-border-bright shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-surface border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-neon-light">Guía del Jugador • Palencia</span>
+          <h3 class="font-display font-black text-xl sm:text-2xl text-white uppercase">
+            Hoteles, Hostales y Apartamentos
+          </h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-hotels')"
+          class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- Interactive Map & Direct Google Maps Button -->
+        <div class="rounded-2xl overflow-hidden border border-neon/40 bg-surface">
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-neon/10 border-b border-neon/30">
+            <div class="text-xs sm:text-sm text-gray-200">
+              <strong class="text-white block">Plano de Alojamientos en Palencia</strong>
+              Consulta ubicaciones cerca de <strong>Zambra Sport Bar</strong> o abre el mapa completo en tu móvil.
+            </div>
+            <a href="https://www.google.com/maps/search/hoteles+hostales+apartamentos+Palencia/" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neon hover:bg-neon-dark text-white font-bold text-xs shadow-neon-sm transition-all">
+              <i class="fa-solid fa-map-location-dot"></i> Abrir Plano en Google Maps
+            </a>
+          </div>
+          <!-- Embedded OpenStreetMap / Google Maps Search Frame -->
+          <div class="w-full h-52 sm:h-64 bg-void relative">
+            <iframe
+              title="Mapa de Hoteles y Alojamientos en Palencia"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=hoteles%20en%20Palencia%20Espana&t=&z=14&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Directory of Accommodations with Click-to-Call & Google Maps Route -->
+        <div>
+          <h4 class="font-display font-extrabold text-sm uppercase tracking-wider text-neon-light mb-3">
+            Directorio de Teléfonos y Rutas Directas en Coche
+          </h4>
+          <div id="hotels-directory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: SHARE REGISTRATION LINK (WHATSAPP, INSTAGRAM, FACEBOOK, COPY)  -->
+  <!-- ======================================================================= -->
+  <div id="modal-share" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-obsidian w-full max-w-lg rounded-3xl neon-border-bright shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 bg-surface border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-display font-black text-xl text-white uppercase">
+          Compartir <span class="text-neon-light">Inscripción</span>
+        </h3>
+        <button type="button" onclick="closeModal('modal-share')"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Sandbox / Temporary URL Notice -->
+        <div id="share-sandbox-warning" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-300"></i>
+            Estás en una vista previa temporal
+          </p>
+          <p class="text-amber-100/90">
+            Para evitar error 404 al abrirlo desde WhatsApp, publica la web y pega aquí debajo su enlace público definitivo antes de compartir.
+          </p>
+        </div>
+
+        <!-- Editable Clean Link Box -->
+        <div>
+          <label for="share-url-input" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            Enlace Web de Inscripción (Editable)
+          </label>
+          <div class="flex items-center gap-2">
+            <input type="url" id="share-url-input" oninput="onShareUrlManualEdit()" placeholder="https://..."
+              class="w-full px-3.5 py-2.5 rounded-xl input-neon text-xs text-white font-mono" />
+            <button type="button" onclick="savePublicShareUrl('share-url-input')"
+              class="shrink-0 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-neon-light border border-neon/40 font-bold text-xs transition-all"
+              title="Guardar como enlace oficial">
+              <i class="fa-solid fa-check mr-1"></i> Fijar
+            </button>
+          </div>
+        </div>
+
+        <!-- Exact Clean Message Preview -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            Vista previa exacta al compartir
+          </label>
+          <textarea id="share-social-text" rows="2" readonly
+            class="w-full px-3.5 py-2.5 rounded-xl input-neon text-xs sm:text-sm text-white font-semibold resize-none"></textarea>
+        </div>
+
+        <!-- Primary Action Buttons: Copy Clean Link & WhatsApp -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="copyCleanShareMessage()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-neon hover:bg-neon-dark text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-neon-sm transition-all flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy text-base"></i>
+            <span>Copiar Enlace</span>
+          </button>
+
+          <button type="button" onclick="shareViaWhatsApp()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-void font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Compartir en WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: ADMIN LOGIN GATE                                               -->
+  <!-- ======================================================================= -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-obsidian w-full max-w-md rounded-3xl neon-border-bright shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 bg-surface border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-neon-light"></i>
+          <h3 class="font-display font-black text-lg text-white uppercase">Acceso Administrador</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-admin-login')"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminLoginSubmit(event)" class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-gray-300">
+          Introduce la contraseña de organización para ver las inscripciones privadas, aprobar/rechazar jugadores y exportar los datos.
+        </p>
+
+        <div>
+          <label for="admin-password-input" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            Clave de Administrador
+          </label>
+          <input type="password" id="admin-password-input" required placeholder="Introduce la clave..."
+            class="w-full px-4 py-3 rounded-xl input-neon text-sm font-bold tracking-widest" />
+          <p class="text-[11px] text-gray-400 mt-1.5">
+            Clave inicial por defecto: <code class="text-neon-light font-bold">DUENDE2026</code> (puedes cambiarla dentro del panel).
+          </p>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl bg-neon hover:bg-neon-dark text-white font-display font-black text-sm uppercase tracking-wider shadow-neon transition-all">
+          Entrar al Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: CHANGE ADMIN PASSWORD                                          -->
+  <!-- ======================================================================= -->
+  <div id="modal-admin-pin" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-obsidian w-full max-w-md rounded-3xl neon-border-bright shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 bg-surface border-b border-white/10 flex items-center justify-between">
+        <h3 class="font-display font-black text-lg text-white uppercase">Cambiar Clave Admin</h3>
+        <button type="button" onclick="closeModal('modal-admin-pin')"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleUpdateAdminPassword(event)" class="p-6 space-y-4">
+        <p class="text-xs text-gray-300">
+          La nueva clave se guardará de forma segura en la base de datos del torneo.
+        </p>
+        <div>
+          <label for="new-admin-pass" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+            Nueva Clave de Administrador
+          </label>
+          <input type="text" id="new-admin-pass" required minlength="4" placeholder="Mínimo 4 caracteres"
+            class="w-full px-4 py-3 rounded-xl input-neon text-sm font-bold" />
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-neon hover:bg-neon-dark text-white font-display font-black text-sm uppercase tracking-wider shadow-neon-sm">
+          Guardar Nueva Clave
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: CONFIRM DELETE DIALOG                                          -->
+  <!-- ======================================================================= -->
+  <div id="modal-confirm-delete" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-obsidian w-full max-w-sm rounded-3xl border border-rose-500/50 shadow-2xl p-6 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 mx-auto flex items-center justify-center text-xl">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h3 class="font-display font-black text-lg text-white uppercase">¿Eliminar Inscripción?</h3>
+      <p id="delete-player-name" class="text-sm text-gray-300">Esta acción eliminará al jugador de la base de datos.</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeModal('modal-confirm-delete')"
+          class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">
+          Cancelar
+        </button>
+        <button type="button" id="confirm-delete-btn"
+          class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+          Sí, Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FIREBASE & APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc,
+      onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Environment globals & Firebase initialization
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'iv-open-maldito-duende';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let allRegistrations = [];
+    let isAdminAuthenticated = false;
+    let adminPassword = 'DUENDE2026';
+    let configuredPublicUrl = '';
+    let pendingDeleteId = null;
+
+    // Collection & Document References (Strict Rule 1 paths)
+    const getRegistrationsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'inscripciones_duende');
+    const getConfigDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'torneo_config', 'general');
+
+    // Accommodations Directory in Palencia
+    const PALENCIA_ACCOMMODATIONS = [
+      {
+        name: "Hotel Rey Sancho",
+        type: "Hotel 4★",
+        phone: "+34 979 72 53 00",
+        address: "Av. Ponce de León, s/n, Palencia",
+        mapsQuery: "Hotel Rey Sancho Palencia"
+      },
+      {
+        name: "Hotel Castilla Vieja",
+        type: "Hotel 4★",
+        phone: "+34 979 74 90 44",
+        address: "Av. Casado del Alisal, 26, Palencia",
+        mapsQuery: "Hotel Castilla Vieja Palencia"
+      },
+      {
+        name: "Hotel Alda Centro Palencia",
+        type: "Hotel 3★",
+        phone: "+34 979 70 67 10",
+        address: "Calle Don Sancho, 7, Palencia",
+        mapsQuery: "Hotel Alda Centro Palencia"
+      },
+      {
+        name: "Hotel Eurostars Diana Palace",
+        type: "Hotel 4★",
+        phone: "+34 979 70 74 00",
+        address: "Calle Juan Ramón Jiménez, 4, Palencia",
+        mapsQuery: "Hotel Eurostars Diana Palace Palencia"
+      },
+      {
+        name: "Hostal Sercotel Palacio Congresos",
+        type: "Hotel / Alojamiento",
+        phone: "+34 979 74 03 00",
+        address: "Calle Los Soldados, 8, Palencia",
+        mapsQuery: "Sercotel Palacio Congresos Palencia"
+      },
+      {
+        name: "Hostal San José",
+        type: "Hostal",
+        phone: "+34 979 74 22 66",
+        address: "Calle Mayor Principal, Palencia",
+        mapsQuery: "Hostal San Jose Palencia"
+      },
+      {
+        name: "Hostal Los Olivos",
+        type: "Hostal",
+        phone: "+34 979 72 19 52",
+        address: "Av. Santander, Palencia",
+        mapsQuery: "Hostal Los Olivos Palencia"
+      },
+      {
+        name: "Apartamentos Turísticos Centro Palencia",
+        type: "Apartamentos",
+        phone: "+34 622 45 18 90",
+        address: "Zona Centro / Plaza Mayor, Palencia",
+        mapsQuery: "Apartamentos turisticos Palencia centro"
+      }
+    ];
+
+    function renderHotelsDirectory() {
+      const container = document.getElementById('hotels-directory-list');
+      if (!container) return;
+
+      container.innerHTML = PALENCIA_ACCOMMODATIONS.map(item => {
+        const telHref = 'tel:' + item.phone.replace(/\s+/g, '');
+        const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapsQuery)}`;
+        return `
+          <div class="p-4 rounded-2xl bg-surface border border-white/15 hover:border-neon/50 transition-all flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-display font-extrabold text-sm text-white">${escapeHtml(item.name)}</h5>
+                <span class="px-2 py-0.5 rounded-md bg-neon/20 text-neon-light text-[10px] font-bold uppercase shrink-0">${escapeHtml(item.type)}</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-neon-light mr-1"></i>${escapeHtml(item.address)}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <a href="${telHref}"
+                class="flex-1 py-2 px-3 rounded-xl bg-white text-void hover:bg-gray-100 font-extrabold text-xs text-center transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-phone text-neon-dark"></i> ${escapeHtml(item.phone)}
+              </a>
+              <a href="${mapsHref}" target="_blank" rel="noopener noreferrer"
+                class="py-2 px-3 rounded-xl bg-neon hover:bg-neon-dark text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5"
+                title="Ir en coche con Google Maps">
+                <i class="fa-solid fa-car"></i> Ir
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function initFirebase() {
+      renderHotelsDirectory();
+      updateShareInputs();
+
+      if (!firebaseConfig) {
+        console.warn("Firebase config no disponible; ejecutando en modo local.");
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            subscribeTournamentConfig();
+            subscribeRegistrations();
+          }
+        });
+      } catch (err) {
+        console.error("Error inicializando Firebase:", err);
+      }
+    }
+
+    function subscribeTournamentConfig() {
+      if (!currentUser || !db) return;
+      onSnapshot(getConfigDoc(), (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (data.adminPassword) {
+            adminPassword = data.adminPassword;
+          }
+          if (data.logoDataUrl) {
+            applyTournamentLogo(data.logoDataUrl);
+          }
+          if (typeof data.publicShareUrl === 'string') {
+            configuredPublicUrl = data.publicShareUrl.trim();
+            updateShareInputs();
+          }
+        }
+      }, (error) => {
+        console.error("Error escuchando configuración:", error);
+      });
+    }
+
+    function subscribeRegistrations() {
+      if (!currentUser || !db) return;
+      onSnapshot(getRegistrationsCol(), (snapshot) => {
+        const list = [];
+        snapshot.forEach((docItem) => {
+          list.push({ id: docItem.id, ...docItem.data() });
+        });
+
+        // Sort in JS memory (Rule 2: No orderBy in Firestore query)
+        list.sort((a, b) => {
+          const tA = a.createdAtMs || 0;
+          const tB = b.createdAtMs || 0;
+          return tB - tA;
+        });
+
+        allRegistrations = list;
+        if (isAdminAuthenticated) {
+          updateAdminDashboard();
+        }
+      }, (error) => {
+        console.error("Error leyendo inscripciones:", error);
+        showToast("Error al sincronizar inscripciones.", "error");
+      });
+    }
+
+    // Apply Logo Image to Header
+    function applyTournamentLogo(dataUrl) {
+      const img = document.getElementById('tournament-logo-img');
+      const placeholder = document.getElementById('tournament-logo-placeholder');
+      if (dataUrl && img && placeholder) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      }
+    }
+
+    // Handle Logo File Upload & Compression (to stay well within 1MB Firestore limit)
+    window.handleLogoUpload = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast("Por favor selecciona un archivo de imagen válido.", "error");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          // Resize image to max 500x500 for crisp display and fast Firestore sync
+          const canvas = document.createElement('canvas');
+          const maxDim = 500;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            }
+          } else {
+            if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/png', 0.9);
+
+          applyTournamentLogo(compressedDataUrl);
+          showToast("Logo actualizado correctamente.", "success");
+
+          if (currentUser && db) {
+            try {
+              await setDoc(getConfigDoc(), {
+                logoDataUrl: compressedDataUrl,
+                updatedAt: serverTimestamp()
+              }, { merge: true });
+            } catch (err) {
+              console.error("Error guardando logo en BD:", err);
+            }
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Toggle Partner/Team Extra Fields in Registration Form
+    window.toggleTeamFields = function() {
+      const p1 = document.getElementById('mod-parejas-1').checked;
+      const p2 = document.getElementById('mod-parejas-2').checked;
+      const tr = document.getElementById('mod-tripletas').checked;
+
+      const wrap = document.getElementById('team-extra-fields');
+      const pWrap = document.getElementById('field-pareja-wrap');
+      const tWrap = document.getElementById('field-tripleta-wrap');
+
+      if (p1 || p2 || tr) {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+
+      pWrap.classList.toggle('hidden', !(p1 || p2));
+      tWrap.classList.toggle('hidden', !tr);
+    };
+
+    // Submit Player Registration
+    window.handleRegistrationSubmit = async function(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById('reg-nombre').value.trim();
+      const apellidos = document.getElementById('reg-apellidos').value.trim();
+      const alias = document.getElementById('reg-alias').value.trim();
+      const telefono = document.getElementById('reg-telefono').value.trim();
+      const poblacion = document.getElementById('reg-poblacion').value.trim();
+      const provincia = document.getElementById('reg-provincia').value.trim();
+
+      const checkedModalities = Array.from(document.querySelectorAll('input[name="modalidad"]:checked'))
+        .map(cb => cb.value);
+
+      if (checkedModalities.length === 0) {
+        showToast("Debes seleccionar al menos una modalidad de juego.", "error");
+        return;
+      }
+
+      const medias = {
+        phoenix: {
+          mpr: document.getElementById('mpr-phoenix').value.trim(),
+          ppd: document.getElementById('ppd-phoenix').value.trim()
+        },
+        radikal: {
+          mpr: document.getElementById('mpr-radikal').value.trim(),
+          ppd: document.getElementById('ppd-radikal').value.trim()
+        },
+        connection: {
+          mpr: document.getElementById('mpr-connection').value.trim(),
+          ppd: document.getElementById('ppd-connection').value.trim()
+        },
+        bullshooter: {
+          mpr: document.getElementById('mpr-bullshooter').value.trim(),
+          ppd: document.getElementById('ppd-bullshooter').value.trim()
+        },
+        otras: {
+          mpr: document.getElementById('mpr-otras').value.trim(),
+          ppd: document.getElementById('ppd-otras').value.trim()
+        }
+      };
+
+      const companeroPareja = document.getElementById('reg-companero-pareja').value.trim();
+      const companerosTripleta = document.getElementById('reg-companeros-tripleta').value.trim();
+      const notas = document.getElementById('reg-notas').value.trim();
+
+      const btn = document.getElementById('submit-reg-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Guardando Inscripción...</span>';
+
+      try {
+        if (!currentUser && auth) {
+          await signInAnonymously(auth);
+          currentUser = auth.currentUser;
+        }
+
+        const payload = {
+          nombre,
+          apellidos,
+          alias,
+          telefono,
+          poblacion,
+          provincia,
+          medias,
+          modalidades: checkedModalities,
+          companeroPareja,
+          companerosTripleta,
+          notas,
+          estado: 'pendiente',
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp()
+        };
+
+        if (db && currentUser) {
+          await addDoc(getRegistrationsCol(), payload);
+        } else {
+          // Fallback local memory if offline
+          allRegistrations.unshift({ id: 'local-' + Date.now(), ...payload });
+        }
+
+        document.getElementById('registration-form').classList.add('hidden');
+        document.getElementById('registration-success-box').classList.remove('hidden');
+        showToast("¡Inscripción enviada con éxito!", "success");
+      } catch (err) {
+        console.error("Error guardando inscripción:", err);
+        showToast("No se pudo guardar la inscripción. Inténtalo de nuevo.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Enviar Inscripción al IV Open Maldito Duende</span>';
+      }
+    };
+
+    window.resetRegistrationForm = function() {
+      document.getElementById('registration-form').reset();
+      toggleTeamFields();
+      document.getElementById('registration-success-box').classList.add('hidden');
+      document.getElementById('registration-form').classList.remove('hidden');
+    };
+
+    // Navigation & Admin Authentication
+    window.switchView = function(view) {
+      const pub = document.getElementById('view-public');
+      const adm = document.getElementById('view-admin');
+      const btnPub = document.getElementById('nav-btn-public');
+      const btnAdm = document.getElementById('nav-btn-admin');
+
+      if (view === 'admin' && isAdminAuthenticated) {
+        pub.classList.add('hidden');
+        adm.classList.remove('hidden');
+        btnAdm.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-neon text-white shadow-neon-sm";
+        btnPub.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 hover:bg-white/10 text-gray-200 border border-white/15";
+        updateAdminDashboard();
+      } else {
+        adm.classList.add('hidden');
+        pub.classList.remove('hidden');
+        btnPub.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-neon text-white shadow-neon-sm";
+        btnAdm.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 hover:bg-white/10 text-gray-200 border border-white/15";
+      }
+    };
+
+    window.handleAdminNavClick = function() {
+      if (isAdminAuthenticated) {
+        switchView('admin');
+      } else {
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('modal-admin-login').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      }
+    };
+
+    window.handleAdminLoginSubmit = function(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-password-input').value.trim();
+      if (entered === adminPassword) {
+        isAdminAuthenticated = true;
+        document.getElementById('admin-nav-label').textContent = 'Panel Admin';
+        closeModal('modal-admin-login');
+        switchView('admin');
+        showToast("Acceso de administrador concedido.", "success");
+      } else {
+        showToast("Clave de administrador incorrecta.", "error");
+      }
+    };
+
+    window.logoutAdmin = function() {
+      isAdminAuthenticated = false;
+      document.getElementById('admin-nav-label').textContent = 'Acceso Admin';
+      switchView('public');
+      showToast("Sesión de administrador cerrada.", "info");
+    };
+
+    window.openPinSettingsModal = function() {
+      document.getElementById('new-admin-pass').value = adminPassword;
+      document.getElementById('modal-admin-pin').classList.remove('hidden');
+    };
+
+    window.handleUpdateAdminPassword = async function(event) {
+      event.preventDefault();
+      const newPass = document.getElementById('new-admin-pass').value.trim();
+      if (newPass.length < 4) return;
+
+      adminPassword = newPass;
+      closeModal('modal-admin-pin');
+      showToast("Clave de administrador actualizada.", "success");
+
+      if (db && currentUser) {
+        try {
+          await setDoc(getConfigDoc(), { adminPassword: newPass }, { merge: true });
+        } catch (err) {
+          console.error("Error guardando clave:", err);
+        }
+      }
+    };
+
+    // Update Admin Stats & Filtered List
+    function getFilteredRegistrations() {
+      const query = (document.getElementById('admin-search')?.value || '').toLowerCase().trim();
+      const statusFilter = document.getElementById('admin-filter-status')?.value || 'all';
+      const modFilter = document.getElementById('admin-filter-modality')?.value || 'all';
+
+      return allRegistrations.filter(reg => {
+        const matchesStatus = statusFilter === 'all' || (reg.estado || 'pendiente') === statusFilter;
+        const matchesMod = modFilter === 'all' || (reg.modalidades || []).some(m => m.includes(modFilter));
+        const searchable = [
+          reg.nombre, reg.apellidos, reg.alias, reg.telefono,
+          reg.poblacion, reg.provincia, reg.companeroPareja, reg.companerosTripleta
+        ].filter(Boolean).join(' ').toLowerCase();
+        const matchesQuery = !query || searchable.includes(query);
+
+        return matchesStatus && matchesMod && matchesQuery;
+      });
+    }
+
+    function updateAdminDashboard() {
+      // KPI Counts
+      const total = allRegistrations.length;
+      const pending = allRegistrations.filter(r => (r.estado || 'pendiente') === 'pendiente').length;
+      const approved = allRegistrations.filter(r => r.estado === 'aprobado').length;
+      const rejected = allRegistrations.filter(r => r.estado === 'rechazado').length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-pending').textContent = pending;
+      document.getElementById('stat-approved').textContent = approved;
+      document.getElementById('stat-rejected').textContent = rejected;
+
+      // Modality counts (excluding rejected)
+      const activeRegs = allRegistrations.filter(r => r.estado !== 'rechazado');
+      const modLabels = [
+        { key: 'Individual Nivel 1', short: 'Indiv. Nivel 1 (+3,25)' },
+        { key: 'Individual Nivel 2', short: 'Indiv. Nivel 2' },
+        { key: 'Individual Nivel 3', short: 'Indiv. Nivel 3 (-2,65)' },
+        { key: 'Parejas Hechas Nivel 1', short: 'Parejas N1 (Sin Límite)' },
+        { key: 'Parejas Hechas Nivel 2', short: 'Parejas N2 (Hasta 5)' },
+        { key: 'Tripletas', short: 'Tripletas' },
+        { key: 'Parejas Ciegas', short: 'Parejas Ciegas' }
+      ];
+
+      const statsBar = document.getElementById('modality-stats-bar');
+      statsBar.innerHTML = modLabels.map(m => {
+        const count = activeRegs.filter(r => (r.modalidades || []).some(val => val.includes(m.key))).length;
+        return `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-semibold text-gray-200">
+            <span>${m.short}:</span>
+            <strong class="text-neon-light font-display">${count}</strong>
+          </span>
+        `;
+      }).join('');
+
+      renderAdminList();
+    }
+
+    window.renderAdminList = function() {
+      const container = document.getElementById('admin-registrations-list');
+      const filtered = getFilteredRegistrations();
+      document.getElementById('export-count-label').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-obsidian rounded-3xl border border-white/10 text-gray-400">
+            <i class="fa-solid fa-bullseye text-3xl text-neon/50 mb-2"></i>
+            <p class="text-sm font-semibold">No hay inscripciones que coincidan con los filtros actuales.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(reg => {
+        const status = reg.estado || 'pendiente';
+        let statusBadge = '';
+        if (status === 'aprobado') {
+          statusBadge = '<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold uppercase"><i class="fa-solid fa-circle-check mr-1"></i>Aprobado</span>';
+        } else if (status === 'rechazado') {
+          statusBadge = '<span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-extrabold uppercase"><i class="fa-solid fa-circle-xmark mr-1"></i>Rechazado</span>';
+        } else {
+          statusBadge = '<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-extrabold uppercase"><i class="fa-solid fa-clock mr-1"></i>Pendiente</span>';
+        }
+
+        const m = reg.medias || {};
+        const machines = [
+          { name: 'Phoenix', data: m.phoenix },
+          { name: 'Radikal', data: m.radikal },
+          { name: 'Connection', data: m.connection },
+          { name: 'Bullshooter', data: m.bullshooter },
+          { name: 'Otras', data: m.otras }
+        ].filter(item => item.data && (item.data.mpr || item.data.ppd));
+
+        const mediasHtml = machines.length > 0
+          ? machines.map(item => `
+              <div class="px-2.5 py-1.5 rounded-xl bg-void border border-white/10 text-xs">
+                <span class="font-bold text-white">${item.name}:</span>
+                <span class="text-neon-light font-semibold ml-1">MPR ${item.data.mpr || '-'}</span>
+                <span class="text-gray-500 mx-1">|</span>
+                <span class="text-gray-200 font-semibold">PPD ${item.data.ppd || '-'}</span>
+              </div>
+            `).join('')
+          : '<span class="text-xs text-gray-500 italic">Sin medias especificadas</span>';
+
+        const modalitiesHtml = (reg.modalidades || []).map(mod => `
+          <span class="px-2.5 py-1 rounded-lg bg-neon/20 border border-neon/40 text-neon-light text-xs font-bold">${mod}</span>
+        `).join('');
+
+        const dateStr = reg.createdAtMs
+          ? new Date(reg.createdAtMs).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '';
+
+        return `
+          <div class="bg-obsidian rounded-3xl p-5 sm:p-6 border ${status === 'aprobado' ? 'border-emerald-500/35' : status === 'rechazado' ? 'border-rose-500/35' : 'border-white/15'} shadow-lg space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h4 class="font-display font-black text-lg sm:text-xl text-white">
+                    ${escapeHtml(reg.nombre)} ${escapeHtml(reg.apellidos)}
+                  </h4>
+                  ${reg.alias ? `<span class="px-2.5 py-0.5 rounded-lg bg-white/10 text-neon-light font-display font-extrabold text-xs uppercase">"${escapeHtml(reg.alias)}"</span>` : ''}
+                  ${statusBadge}
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-300 mt-1.5">
+                  <a href="tel:${escapeHtml(reg.telefono)}" class="hover:text-neon-light font-semibold">
+                    <i class="fa-solid fa-phone text-neon-light mr-1"></i>${escapeHtml(reg.telefono)}
+                  </a>
+                  <span><i class="fa-solid fa-location-dot text-neon-light mr-1"></i>${escapeHtml(reg.poblacion)} (${escapeHtml(reg.provincia)})</span>
+                  ${dateStr ? `<span class="text-gray-500"><i class="fa-regular fa-calendar mr-1"></i>${dateStr}</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Admin Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="updateRegistrationStatus('${reg.id}', 'aprobado')"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+                  <i class="fa-solid fa-check"></i> Aprobar
+                </button>
+                <button type="button" onclick="updateRegistrationStatus('${reg.id}', 'rechazado')"
+                  class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+                  <i class="fa-solid fa-xmark"></i> Rechazar
+                </button>
+                <a href="https://wa.me/${formatWhatsAppPhone(reg.telefono)}?text=${encodeURIComponent(`Hola ${reg.nombre}, te escribimos desde la organización del IV OPEN MALDITO DUENDE (Zambra Sport Bar, Palencia) sobre tu inscripción.`)}"
+                  target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-2 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#4ADE80] border border-[#25D366]/40 font-bold text-xs flex items-center gap-1.5 transition-all"
+                  title="Contactar jugador por WhatsApp">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                </a>
+                <button type="button" onclick="promptDeleteRegistration('${reg.id}', '${escapeHtml(reg.nombre)} ${escapeHtml(reg.apellidos)}')"
+                  class="px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-gray-400 hover:text-rose-300 border border-white/10 text-xs transition-all"
+                  title="Eliminar registro">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Modalities & Averages Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-1.5">Modalidades Inscritas</p>
+                <div class="flex flex-wrap gap-1.5">${modalitiesHtml}</div>
+                ${reg.companeroPareja ? `<p class="text-xs text-gray-300 mt-2"><strong class="text-neon-light">Pareja:</strong> ${escapeHtml(reg.companeroPareja)}</p>` : ''}
+                ${reg.companerosTripleta ? `<p class="text-xs text-gray-300 mt-1"><strong class="text-neon-light">Tripleta / Equipo:</strong> ${escapeHtml(reg.companerosTripleta)}</p>` : ''}
+                ${reg.notas ? `<p class="text-xs text-gray-400 mt-1 italic">Nota: ${escapeHtml(reg.notas)}</p>` : ''}
+              </div>
+
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-1.5">Medias Declaradas (MPR / PPD)</p>
+                <div class="flex flex-wrap gap-2">${mediasHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // Approve / Reject Status Update
+    window.updateRegistrationStatus = async function(id, newStatus) {
+      try {
+        if (db && currentUser && !id.startsWith('local-')) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inscripciones_duende', id);
+          await updateDoc(docRef, { estado: newStatus });
+        } else {
+          const item = allRegistrations.find(r => r.id === id);
+          if (item) item.estado = newStatus;
+          updateAdminDashboard();
+        }
+        showToast(`Inscripción marcada como ${newStatus.toUpperCase()}.`, "success");
+      } catch (err) {
+        console.error("Error actualizando estado:", err);
+        showToast("Error al actualizar el estado.", "error");
+      }
+    };
+
+    // Delete Registration
+    window.promptDeleteRegistration = function(id, fullName) {
+      pendingDeleteId = id;
+      document.getElementById('delete-player-name').textContent = `Vas a eliminar definitivamente a ${fullName}.`;
+      document.getElementById('modal-confirm-delete').classList.remove('hidden');
+
+      document.getElementById('confirm-delete-btn').onclick = async () => {
+        if (!pendingDeleteId) return;
+        try {
+          if (db && currentUser && !pendingDeleteId.startsWith('local-')) {
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inscripciones_duende', pendingDeleteId);
+            await deleteDoc(docRef);
+          } else {
+            allRegistrations = allRegistrations.filter(r => r.id !== pendingDeleteId);
+            updateAdminDashboard();
+          }
+          closeModal('modal-confirm-delete');
+          showToast("Inscripción eliminada.", "info");
+        } catch (err) {
+          console.error("Error eliminando:", err);
+          showToast("No se pudo eliminar el registro.", "error");
+        }
+      };
+    };
+
+    // =========================================================================
+    // SHARE LINK & MODALS HELPERS (CLEAN URL & SANDBOX DETECTION)
+    // =========================================================================
+    function isSandboxOrTemporaryUrl(urlStr) {
+      if (!urlStr) return true;
+      const lower = urlStr.toLowerCase();
+      return (
+        lower.startsWith('about:') ||
+        lower.startsWith('blob:') ||
+        lower.startsWith('data:') ||
+        lower.startsWith('file:') ||
+        lower.includes('srcdoc') ||
+        lower.includes('localhost') ||
+        lower.includes('127.0.0.1') ||
+        lower.includes('googleusercontent.com/viewer') ||
+        lower.includes('webcontainer') ||
+        lower.includes('stackblitz') ||
+        lower.includes('codesandbox')
+      );
+    }
+
+    function detectCleanBrowserUrl() {
+      try {
+        const href = window.location.href || '';
+        if (href.startsWith('http://') || href.startsWith('https://')) {
+          const parsed = new URL(href);
+          return parsed.origin + parsed.pathname;
+        }
+      } catch (e) {
+        // Ignore malformed preview URLs
+      }
+      return '';
+    }
+
+    function getActiveShareUrl() {
+      if (configuredPublicUrl) {
+        return configuredPublicUrl;
+      }
+      return detectCleanBrowserUrl();
+    }
+
+    function buildCleanShareMessage(url) {
+      const cleanUrl = (url || '').trim();
+      return cleanUrl
+        ? `Inscripción IV Open Maldito Duende\n${cleanUrl}`
+        : `Inscripción IV Open Maldito Duende`;
+    }
+
+    function updateShareInputs() {
+      const activeUrl = getActiveShareUrl();
+      const urlInput = document.getElementById('share-url-input');
+      const adminUrlInput = document.getElementById('admin-public-url-input');
+      const socialText = document.getElementById('share-social-text');
+      const warningBox = document.getElementById('share-sandbox-warning');
+      const adminStatusBadge = document.getElementById('admin-url-status-badge');
+
+      if (urlInput) urlInput.value = activeUrl;
+      if (adminUrlInput) adminUrlInput.value = activeUrl;
+      if (socialText) {
+        socialText.value = buildCleanShareMessage(activeUrl);
+      }
+
+      const isTemp = !configuredPublicUrl && isSandboxOrTemporaryUrl(activeUrl);
+      if (warningBox) {
+        warningBox.classList.toggle('hidden', !isTemp);
+      }
+      if (adminStatusBadge) {
+        if (configuredPublicUrl) {
+          adminStatusBadge.className = "self-start sm:self-center px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+          adminStatusBadge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>Enlace público guardado';
+        } else if (isTemp) {
+          adminStatusBadge.className = "self-start sm:self-center px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+          adminStatusBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i>Vista previa temporal (configurar URL)';
+        } else {
+          adminStatusBadge.className = "self-start sm:self-center px-3 py-1 rounded-full text-[11px] font-bold bg-neon/20 text-neon-light border border-neon/40";
+          adminStatusBadge.innerHTML = '<i class="fa-solid fa-globe mr-1"></i>URL limpia detectada';
+        }
+      }
+    }
+
+    window.onShareUrlManualEdit = function() {
+      const urlInput = document.getElementById('share-url-input');
+      const socialText = document.getElementById('share-social-text');
+      const warningBox = document.getElementById('share-sandbox-warning');
+      if (!urlInput || !socialText) return;
+
+      const typedUrl = urlInput.value.trim();
+      socialText.value = buildCleanShareMessage(typedUrl);
+
+      if (warningBox) {
+        warningBox.classList.toggle('hidden', !isSandboxOrTemporaryUrl(typedUrl));
+      }
+    };
+
+    window.savePublicShareUrl = async function(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      let rawVal = input.value.trim();
+
+      if (rawVal && !/^https?:\/\//i.test(rawVal)) {
+        rawVal = 'https://' + rawVal;
+      }
+
+      configuredPublicUrl = rawVal;
+      updateShareInputs();
+
+      if (db && currentUser) {
+        try {
+          await setDoc(getConfigDoc(), {
+            publicShareUrl: configuredPublicUrl,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          showToast("URL pública de inscripción guardada.", "success");
+        } catch (err) {
+          console.error("Error guardando URL pública:", err);
+          showToast("Enlace actualizado en esta sesión.", "info");
+        }
+      } else {
+        showToast("Enlace público actualizado.", "success");
+      }
+    };
+
+    window.openHotelsModal = function() {
+      document.getElementById('modal-hotels').classList.remove('hidden');
+    };
+
+    window.openShareModal = function() {
+      updateShareInputs();
+      document.getElementById('modal-share').classList.remove('hidden');
+    };
+
+    window.closeModal = function(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    };
+
+    window.copyCleanShareMessage = function() {
+      const urlInput = document.getElementById('share-url-input');
+      const currentUrl = (urlInput && urlInput.value.trim()) ? urlInput.value.trim() : getActiveShareUrl();
+      const message = buildCleanShareMessage(currentUrl);
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = message;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      tempArea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      if (isSandboxOrTemporaryUrl(currentUrl)) {
+        showToast("Copiado. Recuerda guardar tu URL pública tras publicar la web para evitar error 404.", "info");
+      } else {
+        showToast("Título y enlace copiados al portapapeles.", "success");
+      }
+    };
+
+    window.shareViaWhatsApp = function() {
+      const urlInput = document.getElementById('share-url-input');
+      const currentUrl = (urlInput && urlInput.value.trim()) ? urlInput.value.trim() : getActiveShareUrl();
+
+      if (isSandboxOrTemporaryUrl(currentUrl)) {
+        showToast("Estás en vista previa temporal: publica la web y guarda su enlace público para que no dé error 404 en WhatsApp.", "error");
+      }
+
+      const cleanText = buildCleanShareMessage(currentUrl);
+      window.open(`https://wa.me/?text=${encodeURIComponent(cleanText)}`, '_blank', 'noopener,noreferrer');
+    };
+
+    // =========================================================================
+    // EXPORT FUNCTIONS (CSV, EXCEL, PDF, WHATSAPP)
+    // =========================================================================
+    function buildExportRows(records) {
+      return records.map((r, idx) => {
+        const m = r.medias || {};
+        return {
+          'Nº': idx + 1,
+          'Estado': (r.estado || 'pendiente').toUpperCase(),
+          'Nombre': r.nombre || '',
+          'Apellidos': r.apellidos || '',
+          'Mote / Alias': r.alias || '',
+          'Teléfono': r.telefono || '',
+          'Población': r.poblacion || '',
+          'Provincia': r.provincia || '',
+          'Phoenix MPR': m.phoenix?.mpr || '',
+          'Phoenix PPD': m.phoenix?.ppd || '',
+          'Radikal MPR': m.radikal?.mpr || '',
+          'Radikal PPD': m.radikal?.ppd || '',
+          'Connection MPR': m.connection?.mpr || '',
+          'Connection PPD': m.connection?.ppd || '',
+          'Bullshooter MPR': m.bullshooter?.mpr || '',
+          'Bullshooter PPD': m.bullshooter?.ppd || '',
+          'Otras MPR': m.otras?.mpr || '',
+          'Otras PPD': m.otras?.ppd || '',
+          'Modalidades': (r.modalidades || []).join(' | '),
+          'Pareja': r.companeroPareja || '',
+          'Tripleta / Equipo': r.companerosTripleta || '',
+          'Observaciones': r.notas || ''
+        };
+      });
+    }
+
+    window.exportToCSV = function() {
+      const records = getFilteredRegistrations();
+      if (records.length === 0) {
+        showToast("No hay datos para exportar.", "error");
+        return;
+      }
+      const rows = buildExportRows(records);
+      const headers = Object.keys(rows[0]);
+      const csvContent = [
+        headers.join(';'),
+        ...rows.map(row => headers.map(h => `"${String(row[h]).replace(/"/g, '""')}"`).join(';'))
+      ].join('\n');
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Inscritos_IV_Open_Maldito_Duende_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Archivo CSV descargado.", "success");
+    };
+
+    window.exportToExcel = function() {
+      const records = getFilteredRegistrations();
+      if (records.length === 0) {
+        showToast("No hay datos para exportar.", "error");
+        return;
+      }
+      const rows = buildExportRows(records);
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Inscritos Maldito Duende");
+      XLSX.writeFile(workbook, `Inscritos_IV_Open_Maldito_Duende_${new Date().toISOString().slice(0,10)}.xlsx`);
+      showToast("Archivo Excel (.xlsx) descargado.", "success");
+    };
+
+    window.exportToPDF = function() {
+      const records = getFilteredRegistrations();
+      if (records.length === 0) {
+        showToast("No hay datos para exportar.", "error");
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+      // Header Banner
+      docPdf.setFillColor(15, 15, 23);
+      docPdf.rect(0, 0, 297, 24, 'F');
+      docPdf.setTextColor(255, 255, 255);
+      docPdf.setFontSize(16);
+      docPdf.setFont("helvetica", "bold");
+      docPdf.text("IV OPEN MALDITO DUENDE — LISTADO OFICIAL DE INSCRITOS", 14, 11);
+      docPdf.setFontSize(10);
+      docPdf.setTextColor(192, 132, 252);
+      docPdf.text(`Sede: Zambra Sport Bar (Palencia)  |  Total listado: ${records.length} jugadores  |  Fecha: ${new Date().toLocaleDateString('es-ES')}`, 14, 18);
+
+      const tableBody = records.map((r, i) => {
+        const m = r.medias || {};
+        const mediasSummary = [
+          m.phoenix?.mpr || m.phoenix?.ppd ? `Phx:${m.phoenix.mpr || '-'}/${m.phoenix.ppd || '-'}` : '',
+          m.radikal?.mpr || m.radikal?.ppd ? `Rad:${m.radikal.mpr || '-'}/${m.radikal.ppd || '-'}` : '',
+          m.connection?.mpr || m.connection?.ppd ? `Con:${m.connection.mpr || '-'}/${m.connection.ppd || '-'}` : '',
+          m.bullshooter?.mpr || m.bullshooter?.ppd ? `Bull:${m.bullshooter.mpr || '-'}/${m.bullshooter.ppd || '-'}` : '',
+          m.otras?.mpr || m.otras?.ppd ? `Otr:${m.otras.mpr || '-'}/${m.otras.ppd || '-'}` : ''
+        ].filter(Boolean).join(' | ');
+
+        return [
+          i + 1,
+          (r.estado || 'pendiente').toUpperCase(),
+          `${r.nombre} ${r.apellidos}${r.alias ? ` ("${r.alias}")` : ''}`,
+          r.telefono,
+          `${r.poblacion} (${r.provincia})`,
+          mediasSummary || '-',
+          (r.modalidades || []).join(', ')
+        ];
+      });
+
+      docPdf.autoTable({
+        startY: 28,
+        head: [['#', 'Estado', 'Jugador / Alias', 'Teléfono', 'Procedencia', 'Medias (MPR/PPD)', 'Modalidades']],
+        body: tableBody,
+        theme: 'grid',
+        styles: { fontSize: 8, cellPadding: 2.5 },
+        headStyles: { fillColor: [126, 34, 206], textColor: [255, 255, 255], fontStyle: 'bold' },
+        alternateRowStyles: { fillColor: [245, 243, 255] }
+      });
+
+      docPdf.save(`Inscritos_IV_Open_Maldito_Duende_${new Date().toISOString().slice(0,10)}.pdf`);
+      showToast("Documento PDF oficial generado.", "success");
+    };
+
+    window.exportToWhatsApp = function() {
+      const records = getFilteredRegistrations();
+      if (records.length === 0) {
+        showToast("No hay inscritos en el filtro actual para enviar.", "error");
+        return;
+      }
+
+      const lines = [
+        `🎯 *IV OPEN MALDITO DUENDE* 🎯`,
+        `📍 *Zambra Sport Bar — Palencia*`,
+        `📋 *Listado de Inscritos (${records.length}):*`,
+        ``
+      ];
+
+      records.forEach((r, idx) => {
+        const statusIcon = r.estado === 'aprobado' ? '✅' : r.estado === 'rechazado' ? '❌' : '⏳';
+        const aliasStr = r.alias ? ` "${r.alias}"` : '';
+        lines.push(`${idx + 1}. ${statusIcon} *${r.nombre} ${r.apellidos}*${aliasStr} (${r.provincia})`);
+        lines.push(`   🏆 ${(r.modalidades || []).join(', ')}`);
+      });
+
+      const fullText = lines.join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+    };
+
+    // Utility Helpers
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatWhatsAppPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (digits.length === 9) return '34' + digits;
+      return digits;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-obsidian border-emerald-400 text-emerald-200',
+        error: 'bg-obsidian border-rose-500 text-rose-200',
+        info: 'bg-obsidian border-neon-light text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-bolt text-neon-light'
+      };
+
+      toast.className = `pointer-events-auto border-l-4 ${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Start Application
+    window.addEventListener('DOMContentLoaded', initFirebase);
+  </script>
+</body>
+</html>
